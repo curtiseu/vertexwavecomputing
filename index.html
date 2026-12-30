@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coming Soon</title>
+<style>
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    }
+ 
+    body {
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+
+      color: #f8fafc;
+
+      padding: 20px;
+
+      text-align: center;
+
+    }
+ 
+    .container {
+
+      max-width: 600px;
+
+      width: 100%;
+
+    }
+ 
+    h1 {
+
+      font-size: 3rem;
+
+      margin-bottom: 12px;
+
+      letter-spacing: -0.02em;
+
+    }
+ 
+    p {
+
+      color: #94a3b8;
+
+      font-size: 1.1rem;
+
+      margin-bottom: 32px;
+
+      line-height: 1.6;
+
+    }
+ 
+    .countdown {
+
+      display: flex;
+
+      justify-content: center;
+
+      gap: 16px;
+
+      margin-bottom: 40px;
+
+      flex-wrap: wrap;
+
+    }
+ 
+    .time-box {
+
+      background: rgba(255, 255, 255, 0.08);
+
+      border: 1px solid rgba(255, 255, 255, 0.12);
+
+      border-radius: 12px;
+
+      padding: 16px 20px;
+
+      min-width: 90px;
+
+    }
+ 
+    .time-box span {
+
+      display: block;
+
+      font-size: 2rem;
+
+      font-weight: 700;
+
+      color: #38bdf8;
+
+    }
+ 
+    .time-box small {
+
+      color: #cbd5e1;
+
+      font-size: 0.8rem;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.05em;
+
+    }
+ 
+    .notify-form {
+
+      display: flex;
+
+      gap: 10px;
+
+      max-width: 420px;
+
+      margin: 0 auto;
+
+    }
+ 
+    .notify-form input {
+
+      flex: 1;
+
+      padding: 12px 16px;
+
+      border-radius: 8px;
+
+      border: 1px solid #334155;
+
+      background: #0f172a;
+
+      color: #f8fafc;
+
+      font-size: 1rem;
+
+      outline: none;
+
+    }
+ 
+    .notify-form input:focus {
+
+      border-color: #38bdf8;
+
+    }
+ 
+    .notify-form button {
+
+      padding: 12px 20px;
+
+      border-radius: 8px;
+
+      border: none;
+
+      background: #38bdf8;
+
+      color: #0f172a;
+
+      font-weight: 600;
+
+      font-size: 1rem;
+
+      cursor: pointer;
+
+      transition: background 0.2s;
+
+    }
+ 
+    .notify-form button:hover {
+
+      background: #7dd3fc;
+
+    }
+ 
+    #msg {
+
+      margin-top: 12px;
+
+      font-size: 0.9rem;
+
+      color: #4ade80;
+
+    }
+ 
+    @media (max-width: 480px) {
+
+      h1 { font-size: 2.2rem; }
+
+      .notify-form { flex-direction: column; }
+
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Something Great Is Coming</h1>
+<p>We’re working hard to launch our new website. Stay tuned and be the first to know when we go live!</p>
+ 
+    <div class="countdown">
+<div class="time-box">
+<span id="days">00</span>
+<small>Days</small>
+</div>
+<div class="time-box">
+<span id="hours">00</span>
+<small>Hours</small>
+</div>
+<div class="time-box">
+<span id="minutes">00</span>
+<small>Minutes</small>
+</div>
+<div class="time-box">
+<span id="seconds">00</span>
+<small>Seconds</small>
+</div>
+</div>
+ 
+    <form class="notify-form" onsubmit="subscribe(event)">
+<input type="email" id="email" placeholder="Enter your email" required />
+<button type="submit">Notify Me</button>
+</form>
+<div id="msg"></div>
+</div>
+ 
+  <script>
+
+    // Set your launch date here (YYYY-MM-DDTHH:MM:SS)
+
+    const launchDate = new Date("2027-02-01T00:00:00").getTime();
+ 
+    const timer = setInterval(() => {
+
+      const now = new Date().getTime();
+
+      const distance = launchDate - now;
+ 
+      if (distance < 0) {
+
+        clearInterval(timer);
+
+        document.querySelector(".countdown").innerHTML = "<h2>We Are Live!</h2>";
+
+        return;
+
+      }
+ 
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+ 
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+
+    }, 1000);
+ 
+    function subscribe(e) {
+
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+
+      document.getElementById("msg").textContent = `Thanks! We'll notify ${email} when we launch.`;
+
+      e.target.reset();
+
+    }
+</script>
+</body>
+</html>
+ 
